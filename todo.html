@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 할일</title>
+  <link rel="stylesheet" href="css/todo.css">
+</head>
+<body>
+  <div class="app" data-todo-root>
+    <header class="header">
+      <div class="header__title">
+        <p class="header__date" data-todo-date></p>
+        <h1>오늘의 할일</h1>
+        <p class="header__subtitle">오늘 집중할 일을 정리하고 하나씩 완료해 보세요.</p>
+      </div>
+      <div class="header__actions">
+        <a href="index.html" class="btn btn--ghost">대시보드</a>
+      </div>
+      <div class="header__stats">
+        <div class="stat">
+          <span class="stat__value" data-todo-stat-total>0</span>
+          <span class="stat__label">전체</span>
+        </div>
+        <div class="stat stat--done">
+          <span class="stat__value" data-todo-stat-done>0</span>
+          <span class="stat__label">완료</span>
+        </div>
+        <div class="stat stat--left">
+          <span class="stat__value" data-todo-stat-left>0</span>
+          <span class="stat__label">남음</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-todo-progress-bar>
+        <div class="progress-bar__fill" data-todo-progress-fill></div>
+      </div>
+      <span class="progress-label" data-todo-progress-label>0% 완료</span>
+    </div>
+
+    <form class="add-form" data-todo-form>
+      <input
+        type="text"
+        data-todo-input
+        class="add-form__input"
+        placeholder="새 할일을 입력하세요..."
+        autocomplete="off"
+        maxlength="200"
+        aria-label="새 할일"
+      >
+      <button type="submit" class="btn btn--primary">추가</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist">
+        <button type="button" class="todo-filter-btn todo-filter-btn--active" data-todo-filter="all">전체</button>
+        <button type="button" class="todo-filter-btn" data-todo-filter="active">진행 중</button>
+        <button type="button" class="todo-filter-btn" data-todo-filter="done">완료</button>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" data-todo-clear-done>완료 항목 삭제</button>
+    </div>
+
+    <ul class="todo-list" data-todo-list aria-label="할일 목록"></ul>
+
+    <p class="empty-state" data-todo-empty>할일이 없습니다. 위에서 새 할일을 추가해 보세요.</p>
+  </div>
+
+  <script src="js/todo-core.js"></script>
+  <script src="js/todo.js"></script>
+</body>
+</html>

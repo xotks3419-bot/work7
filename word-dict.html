@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>표준단어 사전 관리 | EcoAS</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/word-dict.css">
+</head>
+<body>
+  <div class="app word-dict-app">
+    <header class="header">
+      <div class="header__title">
+        <h1>표준단어 사전 관리</h1>
+        <p>국립환경과학원 표준단어(범정부 반영) · 신규등록 · 조회 · 수정</p>
+      </div>
+      <div class="header__actions">
+        <a href="index.html" class="btn btn--ghost">대시보드</a>
+        <button type="button" class="btn btn--ghost" id="exportBtn">내보내기</button>
+        <button type="button" class="btn btn--ghost" id="resetSeedBtn">엑셀 기준 초기화</button>
+        <button type="button" class="btn btn--primary" id="addWordBtn">단어 등록</button>
+      </div>
+    </header>
+
+    <section class="summary word-dict-summary" id="summaryCards"></section>
+
+    <section class="panel word-dict-panel">
+      <div class="panel__head word-dict-toolbar">
+        <div class="word-dict-search">
+          <input
+            type="search"
+            id="searchInput"
+            class="word-dict-search__input"
+            placeholder="단어명, 영문약어, 설명 검색..."
+            autocomplete="off"
+            aria-label="단어 검색"
+          >
+        </div>
+        <div class="toolbar">
+          <select id="filterFormat" class="select" aria-label="형식단어 필터">
+            <option value="all">형식단어 전체</option>
+            <option value="Y">형식단어 Y</option>
+            <option value="N">형식단어 N</option>
+          </select>
+          <select id="filterGov" class="select" aria-label="범정부반영 필터">
+            <option value="all">범정부반영 전체</option>
+            <option value="Y">반영 Y</option>
+            <option value="N">반영 N</option>
+          </select>
+          <select id="filterDomain" class="select" aria-label="출처 필터">
+            <option value="">출처 전체</option>
+          </select>
+          <select id="pageSizeSelect" class="select" aria-label="페이지 크기">
+            <option value="20">20건</option>
+            <option value="50">50건</option>
+            <option value="100">100건</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="word-dict-result" id="resultInfo" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table class="check-table word-dict-table">
+          <thead>
+            <tr>
+              <th class="col-no">No</th>
+              <th>단어명</th>
+              <th>영문약어</th>
+              <th>영문 전체명</th>
+              <th class="col-desc">단어 설명</th>
+              <th>형식</th>
+              <th>출처</th>
+              <th>범정부</th>
+              <th class="col-actions">관리</th>
+            </tr>
+          </thead>
+          <tbody id="wordTableBody"></tbody>
+        </table>
+      </div>
+
+      <nav class="word-dict-pagination" id="pagination" aria-label="페이지"></nav>
+    </section>
+  </div>
+
+  <dialog class="modal word-dict-modal" id="wordModal">
+    <form method="dialog" class="modal__form" id="wordForm">
+      <h3 id="modalTitle">단어 등록</h3>
+      <p class="word-dict-form-error" id="formError" hidden></p>
+      <input type="hidden" id="editWordId">
+      <div class="word-dict-form-grid">
+        <label class="field">
+          <span>단어명 <em class="req">*</em></span>
+          <input type="text" id="fieldWordName" required maxlength="100" placeholder="예: 가능">
+        </label>
+        <label class="field">
+          <span>영문약어</span>
+          <input type="text" id="fieldEngAbbr" maxlength="50" placeholder="예: PSBLTY">
+        </label>
+        <label class="field">
+          <span>영문 전체명</span>
+          <input type="text" id="fieldEngName" maxlength="100" placeholder="예: POSSIBILITY">
+        </label>
+        <label class="field field--full">
+          <span>단어 설명</span>
+          <textarea id="fieldDescription" rows="3" maxlength="2000" placeholder="단어 정의 및 설명"></textarea>
+        </label>
+        <label class="field">
+          <span>형식단어 여부</span>
+          <select id="fieldFormatYn">
+            <option value="N">N</option>
+            <option value="Y">Y</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>범정부반영</span>
+          <select id="fieldGovYn">
+            <option value="N">N</option>
+            <option value="Y">Y</option>
+          </select>
+        </label>
+        <label class="field field--full">
+          <span>출처</span>
+          <input type="text" id="fieldDomain" maxlength="100" placeholder="예: 범정부 3차">
+        </label>
+        <label class="field field--full">
+          <span>비고</span>
+          <textarea id="fieldRemark" rows="2" maxlength="2000" placeholder="변경 이력 또는 메모"></textarea>
+        </label>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="cancelModalBtn">취소</button>
+        <button type="submit" class="btn btn--primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal word-dict-modal" id="detailModal">
+    <div class="modal__form word-dict-detail">
+      <h3 id="detailTitle">단어 상세</h3>
+      <dl class="word-dict-detail__list" id="detailBody"></dl>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="closeDetailBtn">닫기</button>
+        <button type="button" class="btn btn--primary" id="editFromDetailBtn">수정</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/standard-words-data.js"></script>
+  <script src="js/word-dict-core.js"></script>
+  <script src="js/word-dict.js"></script>
+</body>
+</html>

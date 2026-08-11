@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>진행사항 품질체크 대시보드</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__title">
+        <h1>진행사항 품질체크 대시보드</h1>
+        <p>5개 업무 영역별 품질 상태를 한눈에 관리합니다.</p>
+      </div>
+      <div class="header__actions">
+        <a href="todo.html" class="btn btn--ghost">오늘의 할일</a>
+        <a href="word-dict.html" class="btn btn--ghost">표준단어 사전</a>
+        <button type="button" class="btn btn--ghost" id="exportBtn">내보내기</button>
+        <button type="button" class="btn btn--ghost" id="resetBtn">초기화</button>
+      </div>
+    </header>
+
+    <section class="summary" id="summaryCards"></section>
+
+    <section class="overview">
+      <div class="panel">
+        <div class="panel__head">
+          <h2>업무별 진행 현황</h2>
+        </div>
+        <div class="category-bars" id="categoryBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel__head">
+          <h2>품질 상태 분포</h2>
+        </div>
+        <div class="status-chart" id="statusChart"></div>
+        <ul class="legend" id="statusLegend"></ul>
+      </div>
+      <div class="panel todo-panel" data-todo-root>
+        <div class="panel__head">
+          <div>
+            <p class="todo-panel__date" data-todo-date></p>
+            <h2>오늘의 할일</h2>
+          </div>
+          <a href="todo.html" class="btn btn--small btn--ghost">전체 보기</a>
+        </div>
+        <div class="todo-panel__stats">
+          <span><strong data-todo-stat-done>0</strong> 완료</span>
+          <span><strong data-todo-stat-left>0</strong> 남음</span>
+        </div>
+        <div class="todo-panel__progress">
+          <div class="todo-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-todo-progress-bar>
+            <div class="todo-progress-bar__fill" data-todo-progress-fill></div>
+          </div>
+          <span class="todo-progress-label" data-todo-progress-label>0% 완료</span>
+        </div>
+        <form class="todo-panel__form" data-todo-form>
+          <input
+            type="text"
+            data-todo-input
+            class="todo-panel__input"
+            placeholder="할일 추가..."
+            autocomplete="off"
+            maxlength="200"
+            aria-label="새 할일"
+          >
+          <button type="submit" class="btn btn--primary btn--small">추가</button>
+        </form>
+        <div class="todo-panel__toolbar">
+          <div class="todo-filters" role="tablist">
+            <button type="button" class="todo-filter-btn todo-filter-btn--active" data-todo-filter="all">전체</button>
+            <button type="button" class="todo-filter-btn" data-todo-filter="active">진행</button>
+            <button type="button" class="todo-filter-btn" data-todo-filter="done">완료</button>
+          </div>
+          <button type="button" class="btn btn--small btn--ghost" data-todo-clear-done>정리</button>
+        </div>
+        <ul class="todo-list todo-list--compact" data-todo-list aria-label="오늘의 할일 목록"></ul>
+        <p class="todo-empty" data-todo-empty hidden>할일이 없습니다.</p>
+      </div>
+    </section>
+
+    <section class="panel workspace">
+      <div class="panel__head panel__head--tabs">
+        <div class="tabs" id="categoryTabs" role="tablist"></div>
+        <div class="toolbar">
+          <select id="filterStatus" class="select" aria-label="상태 필터">
+            <option value="all">전체 상태</option>
+            <option value="ok">적정</option>
+            <option value="ng">미흡</option>
+            <option value="pending">미점검</option>
+          </select>
+          <button type="button" class="btn btn--primary" id="addItemBtn">항목 추가</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="check-table">
+          <thead>
+            <tr>
+              <th>번호</th>
+              <th>점검 항목</th>
+              <th>담당</th>
+              <th>품질체크</th>
+              <th>비고</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody id="checkTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="modal" id="itemModal">
+    <form method="dialog" class="modal__form" id="itemForm">
+      <h3 id="modalTitle">항목 추가</h3>
+      <input type="hidden" id="editItemId">
+      <label class="field">
+        <span>업무 영역</span>
+        <select id="itemCategory" required></select>
+      </label>
+      <label class="field">
+        <span>점검 항목</span>
+        <input type="text" id="itemName" required placeholder="점검 항목명을 입력하세요">
+      </label>
+      <label class="field">
+        <span>담당</span>
+        <input type="text" id="itemOwner" placeholder="담당자명">
+      </label>
+      <label class="field">
+        <span>비고</span>
+        <textarea id="itemNote" rows="3" placeholder="메모 또는 개선 사항"></textarea>
+      </label>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="cancelModalBtn">취소</button>
+        <button type="submit" class="btn btn--primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/todo-core.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
